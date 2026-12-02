@@ -1,35 +1,113 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="GADGET HUB mobile and gaming accessories store"><title>GADGET HUB</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Shop mobile accessories, gaming gear, headphones and earbuds at GADGET HUB.">
+<title>GADGET HUB | Mobile & Gaming Store</title>
 <style>
-:root{--bg:#070d18;--panel:#101b2d;--blue:#1687ff;--cyan:#65c8ff;--text:#edf5ff;--muted:#a9bad0;--line:#263d5a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}header{background:#050914;padding:16px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line)}.logo{font-size:24px;font-weight:900}.logo span,h1 span{color:var(--cyan)}nav{display:flex;gap:16px}a{color:inherit;text-decoration:none}nav a{font-size:14px}.hero{padding:55px 5%;background:linear-gradient(120deg,#030711,#0b3670)}.inner,.wrap{max-width:1100px;margin:auto}h1{font-size:clamp(36px,7vw,58px);margin:12px 0}.muted{color:var(--muted);line-height:1.6}.btn{display:inline-block;background:var(--blue);color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer}.green{background:#138b57}.wrap{padding:30px 5%}input,select{padding:12px;border-radius:9px;border:1px solid var(--line);background:#0b1525;color:white;min-width:170px;flex:1}.tools,.filters{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.filters button{padding:9px 13px;border-radius:25px;border:1px solid var(--line);background:#14243a;color:white}.filters button.active{background:var(--blue)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:15px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}.pic{height:120px;display:grid;place-items:center;background:#14243a;border-radius:10px;font-size:52px}.tag{font-size:11px;color:var(--cyan);margin-top:10px;display:block}.desc{font-size:13px;color:var(--muted);min-height:30px}.price{color:var(--cyan);font-size:18px;font-weight:bold;margin:12px 0}.card .btn{width:100%}.cartline{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}.cartline button{background:#29415f;color:white;border:0;border-radius:7px}.support{text-align:center;background:linear-gradient(120deg,#102b49,#101b2d)}footer{text-align:center;padding:24px;color:var(--muted);background:#030711}@media(max-width:600px){header{position:static}.hero{padding:38px 5%}}
-</style></head><body>
-<header><div class="logo">GADGET <span>HUB</span></div><nav><a href="#shop">Shop</a><a href="#cart">Cart (<b id="count">0</b>)</a><a href="#support">Customer Support</a></nav></header>
-<section class="hero"><div class="inner"><p style="color:#65c8ff">MOBILE • GAMING • AUDIO</p><h1>Upgrade Your<br><span>Gadget Game.</span></h1><p class="muted">Shop mobile accessories, gaming gear, headphones, earbuds and thumb sleeves.</p><a class="btn" href="#shop">Explore Products</a></div></section>
-<main class="wrap"><section id="shop"><h2>Shop Products</h2><p class="muted">Find your next everyday tech essential.</p><div class="tools"><input id="search" placeholder="Search products..."><select id="sort"><option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div><div id="filters" class="filters"></div><div id="products" class="grid"></div></section>
-<section id="cart" class="panel" style="margin-top:25px"><h2>Your Shopping Cart</h2><div id="cartItems" class="muted">Your cart is empty.</div><h3>Total: Rs. <span id="total">0</span></h3><button class="btn green" onclick="orderWhatsApp()">Order on WhatsApp</button><p class="muted">This sends an order enquiry. Confirm stock, delivery charges and final price with the seller. No online payment is collected here.</p></section>
-<section id="support" class="panel support" style="margin-top:25px;padding:28px"><div style="font-size:38px">💬</div><h2>Customer Support</h2><p class="muted">Need help with a product or order? Chat with our support team on WhatsApp.</p><a class="btn green" target="_blank" rel="noopener" href="https://wa.me/923327699638?text=Assalam-o-Alaikum%20GADGET%20HUB%2C%20I%20need%20customer%20support.">Chat with Customer Support</a><p class="muted">WhatsApp: +92 332 7699638</p></section></main><footer>© 2026 GADGET HUB · Mobile & Gaming Accessories</footer>
+:root{--navy:#050914;--blue:#1687ff;--light:#101d33;--bg:#080e1b;--text:#eaf2ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:#68a5ff}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:14px}
+.hero{padding:54px 5%;background:linear-gradient(120deg,#030711,#082b59 58%,#0754a8);color:white}
+.hero h1{font-size:clamp(31px,6vw,49px);margin:0 0 10px}.hero p{max-width:570px;line-height:1.6;color:#e0eaff}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:30px 5%}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px}
+input,select{padding:12px;border:1px solid #ccd5e4;border-radius:9px;font-size:15px;background:#0c1627;color:#eaf2ff;border-color:#29415f;flex:1;min-width:170px}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
+.categories button{background:#14243d;color:#c9ddf8}.categories button.active{background:var(--blue);color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}
+.card{background:#101a2b;border:1px solid #203653;border-radius:14px;padding:15px;box-shadow:0 8px 24px #0008}
+.pic{height:125px;border-radius:10px;background:linear-gradient(145deg,#14243b,#0b1424);display:grid;place-items:center;font-size:54px}
+.tag{display:inline-block;font-size:11px;color:#78baff;background:#142b49;border-radius:20px;padding:5px 8px;margin-top:12px}
+.card h3{margin:9px 0 5px;font-size:17px}.desc{font-size:13px;color:#a8bad3;min-height:32px}.price{font-weight:800;color:#58aaff;margin:10px 0 12px}.card button{width:100%}
+.panel{background:#101a2b;border:1px solid #203653;border-radius:14px;padding:18px;margin-top:24px}
+#cartItems{line-height:1.9}.muted{color:#a8bad3;font-size:13px}
+footer{background:#030711;color:#dbeaff;text-align:center;padding:24px;margin-top:30px}
+@media(max-width:520px){header{position:static}.hero{padding:38px 5%}nav{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">GADGET <span>HUB</span></div>
+ <nav><a href="#products">Shop</a><a href="#cart">Cart (<b id="count">0</b>)</a><a href="#contact">Contact</a></nav>
+</header>
+<section class="hero">
+ <h1>Gear Up. Game On.</h1>
+ <p>Your one-stop gadget corner for mobile accessories, gaming gear, headphones, earbuds and thumb sleeves.</p>
+ <a href="#products"><button>Explore Products</button></a>
+</section>
+<main class="wrap">
+ <h2 id="products">Shop Our Collection</h2>
+ <div class="tools">
+  <input id="search" type="search" placeholder="Search products..." oninput="renderProducts()">
+  <select id="sort" onchange="renderProducts()"><option value="default">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
+ </div>
+ <div class="categories" id="categories"></div>
+ <div class="products" id="productGrid"></div>
+ <section class="panel" id="cart">
+  <h2>Your Cart</h2><div id="cartItems">Your cart is empty.</div>
+  <p><b>Total: Rs. <span id="total">0</span></b></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button onclick="copyOrder()">Copy Order Enquiry</button><button style="background:#168a55" onclick="sendWhatsAppOrder()">Order on WhatsApp</button></div>
+  <p class="muted">Demo checkout only. No payment is collected and no order is placed automatically. Confirm stock, delivery and final price with the seller.</p>
+ </section>
+ <section class="panel" id="contact">
+  <h2>Contact GADGET HUB</h2>
+  <p>Store email: <b>yourstore@example.com</b></p>
+  <p class="muted">Before publishing, replace this sample email with your real store contact details.</p>
+ </section>
+</main>
+<footer>© 2026 GADGET HUB · Your Mobile & Gaming Store</footer>
 <script>
-const phone="923327699638";
-const data=[
-["Fast Charging Cable","Mobile Accessories",650,"🔌","Everyday charging cable"],
-["Phone Holder","Mobile Accessories",900,"📱","Hands-free phone stand"],
-["Mobile Cover","Mobile Accessories",500,"📲","Protective phone cover"],
-["Power Bank","Mobile Accessories",2800,"🔋","Portable backup power"],
-["Gaming Thumb Sleeves","Thumb Sleeves",350,"🎮","Touchscreen gaming finger sleeves"],
-["Gaming Trigger","Gaming Accessories",700,"🕹️","Mobile gaming accessory"],
-["Gaming Headset","Gaming Accessories",3500,"🎧","Headset for gaming"],
-["Wireless Earbuds","Headphones / Earbuds",2500,"🎧","Compact wireless audio"],
-["Wired Earphones","Headphones / Earbuds",800,"🎵","Wired listening"],
-["Bluetooth Headphones","Headphones / Earbuds",3200,"🎧","Wireless over-ear audio"]];
-let cart=[],cat="All";const cats=["All",...new Set(data.map(x=>x[1]))],fmt=n=>n.toLocaleString("en-PK");
-function filters(){document.getElementById("filters").innerHTML=cats.map(c=>`<button class="${c===cat?"active":""}" onclick="pick('${c}')">${c}</button>`).join("")}
-function pick(c){cat=c;filters();render()}
-function render(){let q=document.getElementById("search").value.toLowerCase(),a=data.filter(x=>(cat==="All"||x[1]===cat)&&x.join(" ").toLowerCase().includes(q));let s=document.getElementById("sort").value;if(s==="low")a.sort((x,y)=>x[2]-y[2]);if(s==="high")a.sort((x,y)=>y[2]-x[2]);document.getElementById("products").innerHTML=a.length?a.map(x=>`<article class="card"><div class="pic">${x[3]}</div><span class="tag">${x[1]}</span><h3>${x[0]}</h3><div class="desc">${x[4]}</div><div class="price">Rs. ${fmt(x[2])}</div><button class="btn" onclick="add('${x[0]}')">Add to Cart</button></article>`).join(""):"<p class='muted'>No products found.</p>"}
-function add(n){cart.push(data.find(x=>x[0]===n));drawCart()}
-function removeItem(i){cart.splice(i,1);drawCart()}
-function drawCart(){document.getElementById("count").textContent=cart.length;document.getElementById("cartItems").innerHTML=cart.length?cart.map((x,i)=>`<div class="cartline"><span>${x[0]} — Rs. ${fmt(x[2])}</span><button onclick="removeItem(${i})">Remove</button></div>`).join(""):"Your cart is empty.";document.getElementById("total").textContent=fmt(cart.reduce((s,x)=>s+x[2],0))}
-function orderWhatsApp(){if(!cart.length){alert("Add a product to your cart first.");return}let total=cart.reduce((s,x)=>s+x[2],0),msg="Assalam-o-Alaikum GADGET HUB! I want to enquire about this order:\n"+cart.map((x,i)=>(i+1)+". "+x[0]+" - Rs. "+x[2]).join("\n")+"\nTotal: Rs. "+total+"\nPlease confirm availability, delivery charges and final price.";window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank","noopener")}
-document.getElementById("search").addEventListener("input",render);document.getElementById("sort").addEventListener("change",render);filters();render();drawCart();
-</script></body></html>
+const products=[
+ {name:"Fast Charging Cable",category:"Mobile Accessories",price:650,icon:"🔌",desc:"Everyday charging cable"},
+ {name:"Phone Holder",category:"Mobile Accessories",price:900,icon:"📱",desc:"Convenient hands-free stand"},
+ {name:"Mobile Cover",category:"Mobile Accessories",price:500,icon:"📲",desc:"Simple protective phone cover"},
+ {name:"Power Bank",category:"Mobile Accessories",price:2800,icon:"🔋",desc:"Portable backup power"},
+ {name:"Gaming Thumb Sleeves",category:"Thumb Sleeves",price:350,icon:"🎮",desc:"Touchscreen gaming finger sleeves"},
+ {name:"Gaming Trigger",category:"Gaming Accessories",price:700,icon:"🕹️",desc:"Mobile gaming trigger accessory"},
+ {name:"Gaming Headset",category:"Gaming Accessories",price:3500,icon:"🎧",desc:"Headset for gaming sessions"},
+ {name:"Wireless Earbuds",category:"Headphones / Earbuds",price:2500,icon:"🎧",desc:"Compact wireless audio"},
+ {name:"Wired Earphones",category:"Headphones / Earbuds",price:800,icon:"🎵",desc:"Simple wired listening"},
+ {name:"Bluetooth Headphones",category:"Headphones / Earbuds",price:3200,icon:"🎧",desc:"Wireless over-ear audio"}
+];
+let cart=[],active="All";
+const categories=["All",...new Set(products.map(p=>p.category))];
+function renderCategories(){
+ document.getElementById("categories").innerHTML=categories.map(c=>`<button class="${active===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join("");
+}
+function setCategory(c){active=c;renderCategories();renderProducts()}
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase(),sort=document.getElementById("sort").value;
+ let shown=products.filter(p=>(active==="All"||p.category===active)&&(p.name+" "+p.category+" "+p.desc).toLowerCase().includes(q));
+ if(sort==="low")shown.sort((a,b)=>a.price-b.price);if(sort==="high")shown.sort((a,b)=>b.price-a.price);
+ document.getElementById("productGrid").innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="pic">${p.icon}</div><span class="tag">${p.category}</span><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">Rs. ${p.price.toLocaleString("en-PK")}</div><button onclick="addToCart('${p.name}')">Add to Cart</button></article>`).join(""):"<p>No products found. Try another search.</p>";
+}
+function addToCart(name){cart.push(products.find(p=>p.name===name));renderCart()}
+function removeFromCart(i){cart.splice(i,1);renderCart()}
+function renderCart(){
+ document.getElementById("count").textContent=cart.length;
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`${i+1}. ${p.name} — Rs. ${p.price.toLocaleString("en-PK")} <button style="padding:5px 8px;background:#1b3554;color:#d9eaff" onclick="removeFromCart(${i})">Remove</button>`).join("<br>"):"Your cart is empty.";
+ document.getElementById("total").textContent=cart.reduce((s,p)=>s+p.price,0).toLocaleString("en-PK");
+}
+function copyOrder(){
+ if(!cart.length){alert("Please add a product first.");return}
+ const total=cart.reduce((s,p)=>s+p.price,0);
+ const summary="GADGET HUB order enquiry\n"+cart.map(p=>p.name+" - Rs. "+p.price).join("\n")+"\nTotal: Rs. "+total+"\nPlease confirm availability, delivery charges and final price.";
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(summary).then(()=>alert("Order enquiry copied. Send it to the store contact."),()=>alert(summary))}
+ else{alert(summary)}
+}
+function sendWhatsAppOrder(){
+ if(!cart.length){alert("Please add a product first.");return}
+ const total=cart.reduce((s,p)=>s+p.price,0);
+ const message="Assalam-o-Alaikum GADGET HUB! I want to enquire about this order:\n"+cart.map((p,i)=>(i+1)+". "+p.name+" - Rs. "+p.price).join("\n")+"\nTotal: Rs. "+total+"\nPlease confirm availability, delivery charges and final price.";
+ const phone="923327699638";
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+}
+renderCategories();renderProducts();renderCart();
+</script>
+</body>
+</html>
